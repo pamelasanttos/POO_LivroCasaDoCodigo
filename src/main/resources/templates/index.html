@@ -1,10 +1,32 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"   layout:decorate="layout">
+<html lang="pt-br">
 <head>
-	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+  <meta charset="UTF-8">
+  <title>Busca de Propriedades</title>
 </head>
 <body>
-<h1 layout:fragment="header">Green Dog Delivery</h1>
-<div layout:fragment="content"><small>Painel de controle</small></div>
+
+  <h1>Propriedades do Spring</h1>
+
+  <input id="q" placeholder="Digite algo..." />
+  <button onclick="buscar()">Buscar</button>
+
+  <div id="resultado"></div>
+
+  <script>
+    async function buscar() {
+      const q = document.getElementById('q').value;
+      const resp = await fetch(`/api/propriedades/buscar?q=${q}`);
+      const data = await resp.json();
+
+      let html = '';
+      data.forEach(p => {
+        html += `<p><b>${p.nome}</b> - ${p.valor}</p>`;
+      });
+
+      document.getElementById('resultado').innerHTML = html;
+    }
+  </script>
+
 </body>
 </html>
